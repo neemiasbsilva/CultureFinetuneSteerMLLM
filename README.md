@@ -14,10 +14,15 @@
 ![tests](https://img.shields.io/badge/tests-592%20passing-4c1)
 
 This repository complements *Population Fidelity: Evaluating Population
-Representativeness in LLMs*, which is under review. It trains the
-culture-finetuned adapters that the main repository evaluates in its cultural
-experiment, and extends [CultureLLM](https://arxiv.org/pdf/2402.10946) (Li et
-al., NeurIPS 2024) to multimodal models along the way.
+Representativeness in LLMs*, accepted at ICLR 2027
+([project page](https://minds-lab-utfpr.github.io/population-fidelity-page/),
+[arXiv](https://arxiv.org/abs/2609.36253)). It trains the culture-finetuned
+adapters that the [main repository](https://github.com/CriticalMaking/LLM-population-fidelity)
+evaluates in its cultural experiment, and extends
+[CultureLLM](https://arxiv.org/pdf/2402.10946) (Li et al., NeurIPS 2024) to
+multimodal models along the way. The model answers and result tables are in a
+gated [dataset](https://huggingface.co/datasets/MInDS-lab-UTFPR/TowardsSociallyGroundedAISafety),
+with access on request.
 
 Each architecture is LoRA fine-tuned into ten cultures on World Values Survey
 text. A second track trains one adapter per architecture on the country-level
@@ -130,10 +135,14 @@ The notebooks in `notebooks/` read the annotation records.
 
 ## Adapters
 
-The adapters will be published on Hugging Face with the paper, and their link
-will go here. They are laid out as one repository with every adapter under
-`<culture>/<backbone>/<problem>`, the same tree as `checkpoints/`. Until then,
-stage 2, 10 or 11 rebuilds any of them locally.
+Some of the adapters are on Hugging Face, in
+[Culture-Steering-MLLM-Collection](https://huggingface.co/MInDS-lab-UTFPR/Culture-Steering-MLLM-Collection):
+one repository with every adapter under `<culture>/<backbone>/<problem>`, the same
+tree as `checkpoints/`. It holds the ten cultures for `gemma4_31b`, `gemma4_e2b`,
+`gemma4_e4b`, `qwen3_27b`, `qwen3_5_2b` and `qwen3_vl_8b`, and the stage 10
+adapter for `qwen3_vl_2b`. Of the paper's six models, the culture adapters of
+`qwen3_vl_2b`, `llama3_2_3b` and `muse_glimmer_30b` are not there, and neither is
+any SubPOP adapter. Stage 2, 10 or 11 rebuilds any of them locally.
 
 The survey data are the World Values Survey's. Cao et al.'s tables are their
 per-country percentages from Wave 7 (Haerpfer et al., 2022). Their repository
@@ -145,12 +154,14 @@ CC-BY-NC-SA-4.0 and are never redistributed either.
 
 ## Citation
 
-```
-TODO
-```
-
-## Acknowledgments
-
-```
-TODO
+```bibtex
+@inproceedings{dasilva2027population,
+  title     = {Population Fidelity: Evaluating Population Representativeness in {LLM}s},
+  author    = {da Silva, Neemias B. and Lukk, Martin and Sutani, Ali and
+               Moturu, Abhishek and Yang, Harris and Silver, Daniel and
+               Ratto, Matt and Silva, Thiago H.},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.36253}
+}
 ```
